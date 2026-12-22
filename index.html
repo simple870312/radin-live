@@ -14,5 +14,15 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 @keyframes scroll{0%,23.75%{transform:translateY(0)}25%,48.75%{transform:translateY(-100px)}50%,73.75%{transform:translateY(-200px)}75%,98.75%{transform:translateY(-300px)}100%{transform:translateY(-400px)}}
 </style></head><body><div id="stage"><img id="top" src="top.webp" alt=""><img id="christmas" src="christmas.webp" alt=""><div id="bottom"><img id="bg" src="bottom_bg.webp" alt=""><div id="window"><div id="track"><img src="text_01.webp" alt=""><img src="text_02.webp" alt=""><img src="text_03.webp" alt=""><img src="text_04.webp" alt=""><img src="text_01.webp" alt=""></div></div></div></div>
 <script>
-const stage=document.getElementById('stage');function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${s})`;}addEventListener('resize',fit);fit();if(new URLSearchParams(location.search).get('christmas')==='1')document.getElementById('christmas').style.display='block';
+const params = new URLSearchParams(location.search);
+const christmas = params.get('christmas') === '1';
+const stage = document.getElementById('stage');
+const raw = Number(params.get('scale') || (christmas ? 60 : 80));
+const correction = Number.isFinite(raw) && raw > 0 ? Math.min(150, Math.max(30, raw))/100 : (christmas ? .6 : .8);
+function fit(){
+  const s = Math.min(innerWidth/1920, innerHeight/1080) * correction;
+  stage.style.transform = `translate(-50%,-50%) scale(${s})`;
+}
+if(christmas) document.getElementById('christmas').style.display='block';
+addEventListener('resize',fit); fit();
 </script></body></html>
