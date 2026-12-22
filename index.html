@@ -1,133 +1,18 @@
-
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Radin Tarot Live Overlay</title>
-
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Radin Tarot Live</title>
 <style>
-* {
-    box-sizing: border-box;
-}
-
-html, body {
-    margin: 0;
-    width: 100%;
-    height: 100%;
-    background: transparent !important;
-    overflow: hidden;
-    font-family: sans-serif;
-    color: #FFFFFF;
-}
-
-.top-banner {
-    position: absolute;
-    top: 4%;
-    left: 3%;
-    width: 35%;
-    padding: 1.2%;
-    background: rgba(53, 31, 45, 0.65);
-    border-radius: 12px;
-    font-size: 1.5vw;
-    text-align: center;
-    line-height: 1.8;
-}
-
-.gold {
-    color: #E4C5A1;
-    font-weight: bold;
-}
-
-.bottom-banner {
-    position: absolute;
-    bottom: 5%;
-    left: 3%;
-    width: 94%;
-    height: 9%;
-    background: rgba(53, 31, 45, 0.65);
-    border-radius: 12px;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-}
-
-.label {
-    width: 14%;
-    flex-shrink: 0;
-    text-align: center;
-    color: #E4C5A1;
-    font-size: 1.6vw;
-    border-right: 1px solid #E4C5A1;
-}
-
-.slider {
-    flex: 1;
-    height: 100%;
-    overflow: hidden;
-}
-
-.track {
-    height: 100%;
-    animation: slide 20s infinite;
-}
-
-.item {
-    height: 100%;
-    display: flex;
-    align-items: center;
-    padding-left: 2%;
-    font-size: 1.8vw;
-    white-space: nowrap;
-}
-
-@keyframes slide {
-    0%, 22.5% {
-        transform: translateY(0);
-    }
-    25%, 47.5% {
-        transform: translateY(-100%);
-    }
-    50%, 72.5% {
-        transform: translateY(-200%);
-    }
-    75%, 97.5% {
-        transform: translateY(-300%);
-    }
-    100% {
-        transform: translateY(-400%);
-    }
-}
-</style>
-</head>
-
-<body>
-
-<div class="top-banner">
-    <div class="gold">
-        1인 1질문 무료 | 추가 질문 1만원
-    </div>
-    <div>
-        반투명 고정 배너 테스트
-    </div>
-</div>
-
-<div class="bottom-banner">
-    <div class="label">
-        Radin Tarot<br>
-        <b>라이브 안내</b>
-    </div>
-
-    <div class="slider">
-        <div class="track">
-            <div class="item">무료 타로 : 룰렛 추첨 │ 유료 타로 : 입금 순서대로 우선 진행</div>
-            <div class="item">사연은 나이 · 성별 · 관계 · 상황을 구체적으로 작성해 주세요.</div>
-            <div class="item">개인 상담 문의 : 카카오톡 채널에서 라딘타로 검색</div>
-            <div class="item">반투명 배경 및 슬라이드 모션 테스트</div>
-            <div class="item">무료 타로 : 룰렛 추첨 │ 유료 타로 : 입금 순서대로 우선 진행</div>
-        </div>
-    </div>
-</div>
-
-</body>
-</html>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent!important}
+#stage{position:absolute;width:1920px;height:1080px;left:50%;top:50%;transform-origin:center;pointer-events:none}
+img{display:block;user-select:none;-webkit-user-drag:none}
+#top{position:absolute;left:59px;top:48px;width:660px;height:120px}
+#christmas{position:absolute;left:59px;top:210px;width:414px;height:666px;display:none}
+#bottom{position:absolute;left:59px;top:920px;width:1811px;height:100px}
+#bg{position:absolute;inset:0;width:100%;height:100%}
+#window{position:absolute;left:250px;right:0;top:0;height:100px;overflow:hidden}
+#track{position:absolute;left:-250px;top:0;width:1811px;animation:scroll 40s linear infinite;will-change:transform}
+#track img{width:1811px;height:100px}
+@keyframes scroll{0%,23.75%{transform:translateY(0)}25%,48.75%{transform:translateY(-100px)}50%,73.75%{transform:translateY(-200px)}75%,98.75%{transform:translateY(-300px)}100%{transform:translateY(-400px)}}
+</style></head><body><div id="stage"><img id="top" src="top.webp" alt=""><img id="christmas" src="christmas.webp" alt=""><div id="bottom"><img id="bg" src="bottom_bg.webp" alt=""><div id="window"><div id="track"><img src="text_01.webp" alt=""><img src="text_02.webp" alt=""><img src="text_03.webp" alt=""><img src="text_04.webp" alt=""><img src="text_01.webp" alt=""></div></div></div></div>
+<script>
+const stage=document.getElementById('stage');function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${s})`;}addEventListener('resize',fit);fit();if(new URLSearchParams(location.search).get('christmas')==='1')document.getElementById('christmas').style.display='block';
+</script></body></html>
