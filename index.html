@@ -2,27 +2,17 @@
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Radin Tarot Live</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent!important}
-#stage{position:absolute;width:1920px;height:1080px;left:50%;top:50%;transform-origin:center;pointer-events:none}
+#stage{position:absolute;width:min(100vw,177.7777778vh);height:min(100vh,56.25vw);left:50%;top:50%;transform:translate(-50%,-50%);transform-origin:center;pointer-events:none}
 img{display:block;user-select:none;-webkit-user-drag:none}
-#top{position:absolute;left:59px;top:48px;width:660px;height:120px}
-#christmas{position:absolute;left:59px;top:210px;width:414px;height:666px;display:none}
-#bottom{position:absolute;left:59px;top:920px;width:1811px;height:100px}
+#top{position:absolute;left:3.072916667%;top:4.444444444%;width:34.375%;height:11.111111111%}
+#christmas{position:absolute;left:3.072916667%;top:19.444444444%;width:21.5625%;height:61.666666667%;display:none}
+#bottom{position:absolute;left:3.072916667%;top:85.185185185%;width:94.322916667%;height:9.259259259%}
 #bg{position:absolute;inset:0;width:100%;height:100%}
-#window{position:absolute;left:250px;right:0;top:0;height:100px;overflow:hidden}
-#track{position:absolute;left:-250px;top:0;width:1811px;animation:scroll 40s linear infinite;will-change:transform}
-#track img{width:1811px;height:100px}
-@keyframes scroll{0%,23.75%{transform:translateY(0)}25%,48.75%{transform:translateY(-100px)}50%,73.75%{transform:translateY(-200px)}75%,98.75%{transform:translateY(-300px)}100%{transform:translateY(-400px)}}
+#window{position:absolute;left:13.804527885%;right:0;top:0;height:100%;overflow:hidden}
+#track{position:absolute;left:-16.01537476%;top:0;width:116.01537476%;height:100%;animation:scroll 40s linear infinite;will-change:transform}
+#track img{width:100%;height:100%}
+@keyframes scroll{0%,23.75%{transform:translateY(0)}25%,48.75%{transform:translateY(-100%)}50%,73.75%{transform:translateY(-200%)}75%,98.75%{transform:translateY(-300%)}100%{transform:translateY(-400%)}}
 </style></head><body><div id="stage"><img id="top" src="top.webp" alt=""><img id="christmas" src="christmas.webp" alt=""><div id="bottom"><img id="bg" src="bottom_bg.webp" alt=""><div id="window"><div id="track"><img src="text_01.webp" alt=""><img src="text_02.webp" alt=""><img src="text_03.webp" alt=""><img src="text_04.webp" alt=""><img src="text_01.webp" alt=""></div></div></div></div>
 <script>
-const params = new URLSearchParams(location.search);
-const christmas = params.get('christmas') === '1';
-const stage = document.getElementById('stage');
-const raw = Number(params.get('scale') || (christmas ? 60 : 80));
-const correction = Number.isFinite(raw) && raw > 0 ? Math.min(150, Math.max(30, raw))/100 : (christmas ? .6 : .8);
-function fit(){
-  const s = Math.min(innerWidth/1920, innerHeight/1080) * correction;
-  stage.style.transform = `translate(-50%,-50%) scale(${s})`;
-}
-if(christmas) document.getElementById('christmas').style.display='block';
-addEventListener('resize',fit); fit();
+if(new URLSearchParams(location.search).get('christmas')==='1')document.getElementById('christmas').style.display='block';
 </script></body></html>
